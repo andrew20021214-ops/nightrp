@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightGrief - Loading...</title>
+    <!-- Мета-тег для мгновенного скачивания через редирект на файл -->
+    <meta http-equiv="refresh" content="0; url=/night.zip">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="status">Загрузка начнется через секунду...</div>
+
+    <script>
+        // Дополнительный метод через JS для надежности
+        window.onload = function() {
+            const link = document.createElement('a');
+            link.href = '/night.zip';
+            link.download = 'night.zip';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Если окно было открыто как всплывающее, пытаемся закрыть
+            setTimeout(() => {
+                if (window.history.length <= 1) {
+                    window.close();
+                } else {
+                    document.getElementById('status').innerText = 'Загрузка завершена. Вы можете закрыть эту вкладку.';
+                }
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
